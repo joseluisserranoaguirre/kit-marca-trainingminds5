@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training Minds – Kit de Marca</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:#060d0a;min-height:100vh;color:#fff}
+.bg{background:linear-gradient(135deg,#060d0a 0%,#0a1f14 50%,#060d0a 100%);min-height:100vh;padding:20px}
+
+.header{text-align:center;padding:36px 20px 24px}
+.logo{font-size:11px;letter-spacing:4px;color:#4b7c60;text-transform:uppercase;margin-bottom:10px}
+.title{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:800;background:linear-gradient(135deg,#fff 0%,#4ade80 40%,#22c55e 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;margin-bottom:8px}
+.subtitle{color:#6b7280;font-size:.9rem;max-width:480px;margin:0 auto}
+
+.progress-wrap{max-width:680px;margin:0 auto 24px;padding:0 16px}
+.progress-track{height:3px;background:#1a2e22;border-radius:2px;margin-bottom:10px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#22c55e,#4ade80);transition:width .5s ease;border-radius:2px}
+.step-dots{display:flex;justify-content:space-between;align-items:center}
+.dot-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
+.dot{width:28px;height:28px;border-radius:50%;background:#1a2e22;border:2px solid #1f3d2a;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .3s}
+.dot.active{background:#22c55e;border-color:#22c55e;box-shadow:0 0 12px #22c55e80}
+.dot.done{background:#15803d;border-color:#15803d}
+.dot-label{font-size:9px;color:#4b7c60;letter-spacing:.5px;text-transform:uppercase;max-width:60px;text-align:center;line-height:1.2}
+.dot-label.active{color:#4ade80}
+
+.card{max-width:720px;margin:0 auto;background:#0d1f16;border:1px solid #1a2e22;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.card-head{background:linear-gradient(135deg,#111f17,#0d1f16);padding:24px 30px 18px;border-bottom:1px solid #1a2e22}
+.step-badge{display:inline-flex;align-items:center;gap:6px;background:#22c55e15;border:1px solid #22c55e30;border-radius:20px;padding:3px 12px;font-size:11px;color:#4ade80;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.card-head h2{font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:5px}
+.card-head p{color:#6b7280;font-size:.85rem;line-height:1.5}
+.card-body{padding:26px 30px}
+
+label,.qlabel{display:block;font-size:.88rem;font-weight:600;color:#d1d5db;margin-bottom:9px;line-height:1.4}
+input[type=text],input[type=password],textarea,select{width:100%;background:#081109;border:1px solid #1f3d2a;border-radius:10px;padding:12px 15px;color:#fff;font-size:.9rem;font-family:'Segoe UI',sans-serif;transition:border-color .2s,box-shadow .2s;outline:none}
+input:focus,textarea:focus{border-color:#22c55e;box-shadow:0 0 0 3px #22c55e15}
+textarea{resize:vertical;min-height:80px}
+.qgroup{margin-bottom:24px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px;margin-top:9px}
+.grid-sm{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.opt{background:#081109;border:1.5px solid #1f3d2a;border-radius:11px;padding:13px;cursor:pointer;transition:all .2s}
+.opt:hover{border-color:#22c55e;background:#0a1f12}
+.opt.sel{border-color:#22c55e;background:#0a1f12;box-shadow:0 0 0 3px #22c55e15}
+.opt input{display:none}
+.opt-icon{font-size:1.3rem;margin-bottom:5px;display:block}
+.opt-text{font-size:.83rem;font-weight:600;color:#d1d5db;line-height:1.3}
+.opt-desc{font-size:.75rem;color:#6b7280;margin-top:3px}
+.opt.sel .opt-text{color:#4ade80}
+
+.btn-row{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:10px;flex-wrap:wrap}
+.btn{padding:12px 26px;border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-primary{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 8px 20px #22c55e40}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn-ghost{background:#1a2e22;color:#9ca3af;border:1px solid #1f3d2a}
+.btn-ghost:hover{background:#1f3d2a;color:#fff}
+.btn-sm{padding:8px 16px;font-size:.82rem}
+
+.divider{border:none;border-top:1px solid #1a2e22;margin:20px 0}
+.sec-title{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:#22c55e;margin-bottom:12px}
+.mbadge{display:inline-flex;align-items:center;gap:5px;background:#22c55e10;border:1px solid #22c55e20;border-radius:20px;padding:2px 10px;font-size:10px;color:#4ade80;margin-bottom:12px}
+
+/* NAME CARDS */
+.name-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.name-card{background:#081109;border:1.5px solid #1f3d2a;border-radius:12px;padding:16px;cursor:pointer;transition:all .2s;text-align:center}
+.name-card:hover{border-color:#22c55e}
+.name-card.sel{border-color:#22c55e;background:#0a1f12;box-shadow:0 0 0 3px #22c55e15}
+.name-card .nc-name{font-size:1.1rem;font-weight:800;color:#4ade80;margin-bottom:5px}
+.name-card .nc-why{font-size:.78rem;color:#6b7280;line-height:1.4}
+.name-card .nc-tag{font-size:.72rem;color:#22c55e;margin-top:6px;font-style:italic}
+
+/* PRODUCT CARDS */
+.prod-card{background:#081109;border:1.5px solid #1f3d2a;border-radius:12px;padding:15px;cursor:pointer;transition:all .2s}
+.prod-card:hover{border-color:#22c55e}
+.prod-card.sel{border-color:#22c55e;background:#0a1f12;box-shadow:0 0 0 3px #22c55e15}
+.prod-card input{display:none}
+.prod-icon{font-size:1.6rem;margin-bottom:6px}
+.prod-name{font-size:.88rem;font-weight:700;color:#d1d5db}
+.prod-desc{font-size:.75rem;color:#6b7280;margin-top:4px;line-height:1.4}
+.prod-prices{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.prod-prices .price-tag{font-size:.7rem;padding:2px 8px;border-radius:6px;font-weight:600}
+.price-public{background:#1f3d2a;color:#4ade80}
+.price-distrib{background:#2a2a1f;color:#fbbf24}
+.prod-card.sel .prod-name{color:#4ade80}
+
+/* CATEGORY TABS */
+.cat-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.cat-tab{padding:6px 14px;border-radius:20px;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s;background:#1a2e22;color:#6b7280;border:1px solid #1f3d2a}
+.cat-tab:hover{color:#d1d5db;border-color:#4b7c60}
+.cat-tab.active{background:#22c55e20;color:#4ade80;border-color:#22c55e}
+
+/* LOADING */
+.loading-wrap{display:none;position:fixed;inset:0;background:#000000dd;z-index:100;justify-content:center;align-items:center;flex-direction:column;gap:16px}
+.loading-wrap.show{display:flex}
+.spinner{width:48px;height:48px;border:3px solid #1a2e22;border-top:3px solid #22c55e;border-radius:50%;animation:spin 1s linear infinite}
+.loading-text{color:#d1d5db;font-size:.95rem;text-align:center;max-width:280px;line-height:1.5}
+.loading-step{color:#4ade80;font-size:.82rem;margin-top:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* RESULT */
+.result-wrap{display:none;max-width:720px;margin:20px auto}
+.result-wrap.show{display:block}
+.res-section{background:#0d1f16;border:1px solid #1a2e22;border-radius:16px;margin-bottom:14px;overflow:hidden}
+.res-head{background:linear-gradient(135deg,#111f17,#0d1f16);padding:14px 22px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #1a2e22}
+.res-head h3{font-size:.95rem;font-weight:700;color:#d1d5db}
+.res-body{padding:18px 22px;color:#9ca3af;font-size:.87rem;line-height:1.8;white-space:pre-wrap}
+.res-body strong{color:#d1d5db}
+.download-bar{background:#0d1f16;border:1px solid #1a2e22;border-radius:16px;padding:18px 22px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+.toast{position:fixed;top:20px;right:20px;padding:11px 18px;border-radius:10px;color:#fff;font-weight:600;font-size:.88rem;z-index:200;transform:translateX(120%);transition:transform .3s;max-width:320px}
+.toast.show{transform:translateX(0)}
+.toast.success{background:#16a34a}.toast.error{background:#dc2626}.toast.info{background:#2563eb}
+
+.step{display:none}.step.active{display:block}
+
+.gen-names-btn{width:100%;padding:13px;background:linear-gradient(135deg,#166534,#16a34a);border:none;border-radius:10px;color:#fff;font-size:.9rem;font-weight:700;cursor:pointer;margin-top:14px;transition:all .2s}
+.gen-names-btn:hover{opacity:.9}
+.gen-names-btn:disabled{opacity:.4;cursor:not-allowed}
+.selected-name-display{background:#0a1f12;border:1.5px solid #22c55e;border-radius:12px;padding:14px 18px;margin-top:12px;display:none}
+.selected-name-display h3{font-size:1.3rem;font-weight:800;color:#4ade80}
+.selected-name-display p{font-size:.82rem;color:#6b7280;margin-top:4px}
+
+@media(max-width:560px){
+.card-head,.card-body{padding:18px}
+.grid{grid-template-columns:1fr 1fr}
+.name-cards{grid-template-columns:1fr}
+.btn-row{flex-direction:column}.btn{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="bg">
+
+<div class="header">
+  <div class="logo">Training Minds × GanoExcel</div>
+  <h1 class="title">Crea tu Marca de Salud & Bienestar</h1>
+  <p class="subtitle">Responde unas preguntas simples y la IA construirá el kit completo de tu marca de ecommerce</p>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-track"><div class="progress-fill" id="progBar" style="width:0%"></div></div>
+  <div class="step-dots">
+    <div class="dot-wrap"><div class="dot active" id="dot0">✨</div><div class="dot-label active" id="dl0">Nombre</div></div>
+    <div class="dot-wrap"><div class="dot" id="dot1">🎯</div><div class="dot-label" id="dl1">Fundamentos</div></div>
+    <div class="dot-wrap"><div class="dot" id="dot2">👤</div><div class="dot-label" id="dl2">Cliente</div></div>
+    <div class="dot-wrap"><div class="dot" id="dot3">🌿</div><div class="dot-label" id="dl3">Productos</div></div>
+    <div class="dot-wrap"><div class="dot" id="dot4">🎨</div><div class="dot-label" id="dl4">Identidad</div></div>
+    <div class="dot-wrap"><div class="dot" id="dot5">🚀</div><div class="dot-label" id="dl5">Kit Final</div></div>
+  </div>
+</div>
+
+<div class="card" id="mainCard">
+
+<!-- ══════════════════════════════════
+     PASO 0 — GENERADOR DE NOMBRE
+══════════════════════════════════ -->
+<div class="step active" id="s0">
+  <div class="card-head">
+    <div class="step-badge">✨ Paso 1 de 6</div>
+    <h2>Vamos a crear el nombre de tu marca</h2>
+    <p>Responde unas preguntas simples. La IA generará 10 opciones de nombre únicas y tú eliges la que más te guste.</p>
+  </div>
+  <div class="card-body">
+
+    <div class="qgroup">
+      <label>¿Cuál es tu nombre? <span style="color:#6b7280;font-weight:400">(para personalizar tu kit)</span></label>
+      <input type="text" id="nombrePersona" placeholder="Ej: María González">
+    </div>
+
+    <div class="qgroup">
+      <label>¿Qué palabra o sensación quieres que transmita tu marca?</label>
+      <div class="grid grid-sm" id="sensacionGrid"></div>
+    </div>
+
+    <div class="qgroup">
+      <label>¿A quién principalmente le vas a vender? <span style="color:#6b7280;font-weight:400">(puedes seleccionar varios)</span></label>
+      <div class="grid" id="clienteTipoGrid"></div>
+    </div>
+
+    <div class="qgroup">
+      <label>¿Qué valor personal te define más?</label>
+      <div class="grid grid-sm" id="valorPersonalGrid"></div>
+    </div>
+
+    <div class="qgroup">
+      <label>¿Cómo quieres que suene el nombre de tu marca?</label>
+      <div class="grid" id="estiloNombreGrid"></div>
+    </div>
+
+    <div class="qgroup">
+      <label>¿Hay alguna palabra, concepto o idioma que te llame la atención para tu marca? <span style="color:#6b7280;font-weight:400">(opcional)</span></label>
+      <input type="text" id="palabraLibre" placeholder="Ej: Natura, Zen, Bloom, Raíz, Glow... o déjalo vacío">
+    </div>
+
+    <div style="background:#081109;border:1px solid #1f3d2a;border-radius:10px;padding:16px;margin-bottom:4px">
+      <label style="color:#9ca3af;font-size:.82rem;margin-bottom:8px;display:block">🔑 API Key de Anthropic <span style="color:#6b7280">(necesaria para generar todo el kit)</span></label>
+      <input type="password" id="apiKey" placeholder="sk-ant-...">
+      <small style="color:#4b7c60;font-size:.75rem;display:block;margin-top:6px">Obtén tu API Key gratis en <a href="https://console.anthropic.com" target="_blank" style="color:#22c55e">console.anthropic.com</a></small>
+    </div>
+
+    <button class="gen-names-btn" id="genNamesBtn" onclick="generateNames()">✨ Generar opciones de nombre con IA</button>
+
+    <div id="namesContainer" style="margin-top:16px;display:none">
+      <p class="sec-title">Elige el nombre que más te represente</p>
+      <div class="name-cards" id="nameCards"></div>
+    </div>
+
+    <div class="selected-name-display" id="selectedNameDisplay">
+      <p style="font-size:.72rem;color:#4ade80;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">✅ Nombre seleccionado</p>
+      <h3 id="selectedNameText"></h3>
+      <p id="selectedNameWhy"></p>
+    </div>
+
+    <div class="btn-row" style="margin-top:20px">
+      <div></div>
+      <button class="btn btn-primary" id="nextFromName" onclick="goNext(0)" disabled>Continuar con este nombre →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PASO 1 — FUNDAMENTOS
+══════════════════════════════════ -->
+<div class="step" id="s1">
+  <div class="card-head">
+    <div class="step-badge">🎯 Paso 2 de 6</div>
+    <h2>Fundamentos de tu Marca</h2>
+    <p>Cuéntanos un poco más para que la IA pueda construir tu misión, visión y propuesta de valor con precisión.</p>
+  </div>
+  <div class="card-body">
+
+    <div class="mbadge">📚 Círculo Dorado · Simon Sinek</div>
+    <div class="qgroup">
+      <label>¿Por qué quieres vender productos de salud y bienestar? <span style="color:#6b7280;font-weight:400">(tu motivación real)</span></label>
+      <textarea id="motivacion" placeholder="Ej: Quiero ayudar a personas como mi mamá que sufrió muchos años sin saber que existían alternativas naturales. Me apasiona que la gente se sienta bien de verdad."></textarea>
+    </div>
+
+    <div class="qgroup">
+      <label>¿Cuál es tu historia con los productos GanoExcel? <span style="color:#6b7280;font-weight:400">(¿cómo llegaste a ellos?)</span></label>
+      <textarea id="historia" placeholder="Ej: Los descubrí hace 6 meses cuando tenía problemas de energía. Empecé a tomarlo y en 3 semanas sentí la diferencia. Desde ahí quiero compartirlo."></textarea>
+    </div>
+
+    <hr class="divider">
+    <div class="mbadge">📚 Built to Last · Collins & Porras</div>
+
+    <div class="qgroup">
+      <label>¿Cómo imaginas tu marca en 2 años? <span style="color:#6b7280;font-weight:400">(sueña en grande)</span></label>
+      <input type="text" id="sueno" placeholder="Ej: Quiero tener una tienda online reconocida en mi ciudad que ayude a cientos de familias a vivir más saludable.">
+    </div>
+
+    <div class="qgroup">
+      <label>¿Qué hace especial a los productos que vas a vender? <span style="color:#6b7280;font-weight:400">(en tus palabras)</span></label>
+      <textarea id="especial" placeholder="Ej: Son productos naturales con más de 30 años de investigación, basados en el hongo Ganoderma que se ha usado en Asia por miles de años para la salud."></textarea>
+    </div>
+
+    <div class="qgroup">
+      <label>¿Qué personalidad quieres que tenga tu marca?</label>
+      <div class="grid" id="personalidadGrid"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="goPrev(1)">← Anterior</button>
+      <button class="btn btn-primary" onclick="goNext(1)">Continuar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PASO 2 — CLIENTE IDEAL
+══════════════════════════════════ -->
+<div class="step" id="s2">
+  <div class="card-head">
+    <div class="step-badge">👤 Paso 3 de 6</div>
+    <h2>Tu Cliente Ideal</h2>
+    <p>¿A quién le vas a vender? Cuanto más claro lo tengas, más efectiva será tu marca.</p>
+  </div>
+  <div class="card-body">
+
+    <div class="mbadge">📚 Jobs to Be Done · Clayton Christensen</div>
+
+    <div class="qgroup">
+      <label>¿Qué edad tienen principalmente tus clientes?</label>
+      <div class="grid grid-sm" id="edadGrid"></div>
+    </div>
+
+    <div class="qgroup">
+      <label>¿Qué problemas de salud o bienestar quieren resolver? <span style="color:#6b7280;font-weight:400">(puedes seleccionar varios)</span></label>
+      <div class="grid" id="problemaSaludGrid"></div>
+    </div>
+
+    <div class="qgroup">
+      <label>¿Qué es lo más importante para tu cliente al elegir un producto?</label>
+      <div class="grid" id="importanciaGrid"></div>
+    </div>
+
+    <div class="mbadge" style="margin-top:8px">📚 Value Proposition Canvas · Osterwalder</div>
+    <div class="qgroup">
+      <label>¿Qué quiere lograr tu cliente con estos productos?</label>
+      <div class="grid" id="logroGrid"></div>
+    </div>
+
+    <div class="qgroup">
+      <label>¿En qué ciudad o país vas a vender principalmente?</label>
+      <input type="text" id="ciudad" placeholder="Ej: Medellín, Colombia / México DF / Miami, Florida">
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="goPrev(2)">← Anterior</button>
+      <button class="btn btn-primary" onclick="goNext(2)">Continuar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PASO 3 — PRODUCTOS GANOEXCEL
+══════════════════════════════════ -->
+<div class="step" id="s3">
+  <div class="card-head">
+    <div class="step-badge">🌿 Paso 4 de 6</div>
+    <h2>Productos GanoExcel que Vas a Vender</h2>
+    <p>Selecciona los productos con los que vas a empezar tu ecommerce. Filtra por categoría y elige los que quieras ofrecer.</p>
+  </div>
+  <div class="card-body">
+
+    <div class="cat-tabs" id="catTabs">
+      <div class="cat-tab active" onclick="filterProducts('todos')">🌿 Todos</div>
+      <div class="cat-tab" onclick="filterProducts('bebidas')">☕ Bebidas</div>
+      <div class="cat-tab" onclick="filterProducts('capsulas')">💊 Cápsulas</div>
+      <div class="cat-tab" onclick="filterProducts('colageno')">✨ Colágeno</div>
+      <div class="cat-tab" onclick="filterProducts('cuidado')">🧴 Cuidado Personal</div>
+      <div class="cat-tab" onclick="filterProducts('combos')">🎁 Combos</div>
+      <div class="cat-tab" onclick="filterProducts('luvoco')">🔥 LUVOCO</div>
+    </div>
+
+    <div class="grid" id="productosGrid"></div>
+
+    <div class="qgroup" style="margin-top:20px">
+      <label>¿Cómo planeas vender? <span style="color:#6b7280;font-weight:400">(puedes elegir varios)</span></label>
+      <div class="grid" id="canalVentaGrid"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="goPrev(3)">← Anterior</button>
+      <button class="btn btn-primary" onclick="goNext(3)">Continuar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PASO 4 — IDENTIDAD VISUAL
+══════════════════════════════════ -->
+<div class="step" id="s4">
+  <div class="card-head">
+    <div class="step-badge">🎨 Paso 5 de 6</div>
+    <h2>Identidad Visual de tu Marca</h2>
+    <p>Elige el estilo visual y la IA generará tu guía de identidad visual completa con prompts para crear tus imágenes.</p>
+  </div>
+  <div class="card-body">
+
+    <div class="qgroup">
+      <label>¿Qué estilo visual quieres para tu marca?</label>
+      <div class="grid" id="estiloGrid"></div>
+    </div>
+
+    <div class="qgroup">
+      <label>¿Qué colores te gustan para tu marca? <span style="color:#6b7280;font-weight:400">(selecciona hasta 2)</span></label>
+      <div class="grid grid-sm" id="coloresGrid"></div>
+    </div>
+
+    <div class="qgroup">
+      <label>¿Hay algún elemento visual que quieras incluir? <span style="color:#6b7280;font-weight:400">(opcional)</span></label>
+      <input type="text" id="elementoVisual" placeholder="Ej: una hoja, una gota de agua, una flor de loto, el hongo ganoderma...">
+    </div>
+
+    <button class="gen-names-btn" id="genImgBtn" onclick="generateImageGuide()">🎨 Generar guía visual con IA</button>
+
+    <div id="imgResults" style="margin-top:20px;display:none">
+      <p class="sec-title">📋 Guía Visual Generada</p>
+      <div id="imgGuideContent" style="display:flex;flex-direction:column;gap:14px"></div>
+    </div>
+
+    <div class="btn-row" style="margin-top:20px">
+      <button class="btn btn-ghost" onclick="goPrev(4)">← Anterior</button>
+      <button class="btn btn-primary" onclick="goNext(4)">Continuar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PASO 5 — KIT FINAL
+══════════════════════════════════ -->
+<div class="step" id="s5">
+  <div class="card-head">
+    <div class="step-badge">🚀 Paso 6 de 6</div>
+    <h2>Genera tu Kit Completo de Marca</h2>
+    <p>Revisa el resumen de tu información y haz clic para que la IA construya todo tu kit de marca.</p>
+  </div>
+  <div class="card-body">
+    <div id="resumenData" style="background:#081109;border:1px solid #1f3d2a;border-radius:12px;padding:18px;margin-bottom:20px;font-size:.85rem;line-height:1.8;color:#9ca3af"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="goPrev(5)">← Anterior</button>
+      <button class="btn btn-primary" id="genKitBtn" onclick="generateFullKit()">🚀 Generar mi Kit de Marca Completo</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /card -->
+
+<!-- RESULTADO -->
+<div class="result-wrap" id="resultWrap">
+  <div style="text-align:center;margin-bottom:22px">
+    <div style="font-size:2.5rem;margin-bottom:8px">🎉</div>
+    <h2 style="font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:5px">¡Tu Kit de Marca está listo!</h2>
+    <p style="color:#6b7280;font-size:.88rem">Generado por Training Minds para <span id="resNombre" style="color:#4ade80"></span></p>
+  </div>
+  <div id="resultSections"></div>
+  <div class="download-bar">
+    <button class="btn btn-primary" onclick="downloadKit()">📥 Descargar Kit Completo en PDF</button>
+    <button class="btn btn-ghost" onclick="location.reload()">🔄 Crear Nueva Marca</button>
+  </div>
+</div>
+
+</div><!-- /bg -->
+
+<div class="loading-wrap" id="loadingWrap">
+  <div class="spinner"></div>
+  <p class="loading-text" id="loadingText">Generando tu kit de marca...</p>
+  <p class="loading-step" id="loadingStep">Por favor espera</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+// ─── PRODUCTOS GANOEXCEL COLOMBIA — PRECIOS OFICIALES ─────────
+// Fuente: Lista de precios GanoExcel Colombia Ciclo 859 (Mayo 2025)
+// precioDistrib = Precio Vendedor Independiente (IVA incluido)
+// precioPublico = Precio al Por Menor (IVA incluido)
+const PRODUCTOS_GE = [
+  // ── BEBIDAS ──
+  {v:'cafe_3en1',cod:'501',cat:'bebidas',icon:'☕',t:'Gano Café 3 en 1',d:'Bebida tipo capuchino con café gourmet, azúcar orgánico, crema no láctea y extracto de Ganoderma Lucidum. 20 sobres.',precioDistrib:110900,precioPublico:147900,pv:15.0,cv:14.0},
+  {v:'cafe_clasico',cod:'505',cat:'bebidas',icon:'☕',t:'Gano Café Clásico',d:'Café negro tostado enriquecido con extracto de Ganoderma Lucidum. Energía y bienestar. 30 sobres.',precioDistrib:110900,precioPublico:147900,pv:15.0,cv:14.0},
+  {v:'latterico',cod:'509',cat:'bebidas',icon:'☕',t:'Gano Latterico',d:'Café negro con crema no láctea y sin azúcar, enriquecido con Ganoderma Lucidum. 20 sobres.',precioDistrib:119900,precioPublico:156900,pv:17.0,cv:15.0},
+  {v:'mocharico',cod:'503',cat:'bebidas',icon:'☕',t:'Gano Mocharico',d:'Café arábigo + cacao europeo + crema no láctea + Ganoderma. Claridad mental y antioxidantes. 20 sobres.',precioDistrib:119900,precioPublico:156900,pv:17.0,cv:15.0},
+  {v:'schokolade',cod:'502',cat:'bebidas',icon:'🍫',t:'Gano Schokolade',d:'Chocolate suizo natural con leche descremada y extracto de Ganoderma. Ideal para toda la familia. 20 sobres.',precioDistrib:124900,precioPublico:166500,pv:17.0,cv:15.6},
+  {v:'shoko_rico',cod:'512',cat:'bebidas',icon:'🍫',t:'Ganorico Shoko Rico',d:'Mezcla premium de cacao y Ganoderma Lucidum. Sabor intenso y nutrientes. 20 sobres.',precioDistrib:124900,precioPublico:166500,pv:17.0,cv:15.6},
+  {v:'cereal',cod:'507',cat:'bebidas',icon:'🥣',t:'Gano C\'Real Espirulina',d:'Avena integral + espirulina + Ganoderma. Alto en fibra y proteínas. 15 sobres.',precioDistrib:119900,precioPublico:156900,pv:17.0,cv:15.0},
+  {v:'rooibos',cod:'504',cat:'bebidas',icon:'🍵',t:'Gano Rooibos Drink',d:'Té rojo rooibos + Ganoderma. Sin cafeína, rico en antioxidantes. Ideal antes de dormir. 20 sobres.',precioDistrib:119900,precioPublico:156900,pv:17.0,cv:15.0},
+  // ── CÁPSULAS ──
+  {v:'caps_ganoderma',cod:'801',cat:'capsulas',icon:'💊',t:'Cápsulas de Ganoderma',d:'Combinación orgánica de las 6 variedades más potentes de Ganoderma Lucidum. Inmunidad, energía y desintoxicación. 90 cápsulas.',precioDistrib:272500,precioPublico:332500,pv:41.0,cv:34.5},
+  {v:'caps_excellium',cod:'803',cat:'capsulas',icon:'🧠',t:'Cápsulas de Excellium',d:'Nootrópico natural del micelio de Ganoderma. Claridad mental, función cerebral y resistencia mental. 90 cápsulas.',precioDistrib:272500,precioPublico:332500,pv:41.0,cv:34.5},
+  {v:'cordygold',cod:'805',cat:'capsulas',icon:'⚡',t:'CordyGold — Cordyceps',d:'Cordyceps Sinensis + Ganoderma. Energía, rendimiento físico/sexual, circulación y testosterona. 60 cápsulas.',precioDistrib:336900,precioPublico:424500,pv:49.0,cv:43.0},
+  // ── COLÁGENO ──
+  {v:'collagen',cod:'530',cat:'colageno',icon:'✨',t:'Reskine Collagen Drink',d:'Colágeno marino puro + Gano PLUS + quinua, goji, aloe vera, arándanos. Piel, articulaciones y bienestar. 10 sobres.',precioDistrib:216900,precioPublico:276900,pv:31.0,cv:27.6},
+  // ── CUIDADO PERSONAL ──
+  {v:'shampoo',cod:'305',cat:'cuidado',icon:'🧴',t:'Shampoo Piel&Brillo',d:'Shampoo con extracto de Ganoderma. Anticaída, nutre, protege y fortalece el cabello. 300ml.',precioDistrib:73900,precioPublico:96900,pv:11.0,cv:9.0},
+  {v:'acondicionador',cod:'306',cat:'cuidado',icon:'🧴',t:'Acondicionador Piel&Brillo',d:'Acondicionador con Ganoderma. Hidrata, suaviza y previene puntas abiertas. 300ml.',precioDistrib:73900,precioPublico:96900,pv:11.0,cv:9.0},
+  {v:'exfoliante',cod:'307',cat:'cuidado',icon:'🧴',t:'Exfoliante Piel&Brillo',d:'Exfoliante corporal con Ganoderma. Limpia, hidrata y embellece la piel. 300ml.',precioDistrib:73900,precioPublico:96900,pv:11.0,cv:9.0},
+  {v:'jabon',cod:'303',cat:'cuidado',icon:'🧼',t:'Gano Transparent Soap',d:'Jabón con Ganoderma, aloe vera y papaya. Para todo tipo de piel, incluyendo bebés. 100g.',precioDistrib:78500,precioPublico:101500,pv:12.0,cv:10.0},
+  {v:'crema_dental',cod:'302',cat:'cuidado',icon:'🦷',t:'Gano Fresh — Crema Dental',d:'Dentífrico natural sin flúor con extracto de Ganoderma. Encías sanas, antioxidante. 150g.',precioDistrib:73900,precioPublico:96900,pv:11.0,cv:9.5},
+  {v:'gano_soap',cod:'301',cat:'cuidado',icon:'🧼',t:'Gano Soap',d:'Jabón corporal con extracto de Ganoderma Lucidum. Limpieza y nutrición para la piel.',precioDistrib:73900,precioPublico:96900,pv:10.4,cv:8.9},
+  // ── COMBOS ──
+  {v:'combo_capilar',cod:'308',cat:'combos',icon:'💇',t:'Combo Capilar Piel&Brillo',d:'Shampoo + Acondicionador Piel&Brillo. Kit completo de cuidado capilar con Ganoderma.',precioDistrib:143000,precioPublico:189500,pv:22.0,cv:18.0},
+  {v:'combo_capilar_plus',cod:'309',cat:'combos',icon:'💇‍♀️',t:'Combo Capilar Plus Piel&Brillo',d:'Shampoo + Acondicionador + Exfoliante Corporal. Kit completo de belleza con Ganoderma.',precioDistrib:212500,precioPublico:276900,pv:33.0,cv:27.0},
+  // ── LUVOCO ──
+  {v:'luvoco_suave',cod:'817',cat:'luvoco',icon:'🔥',t:'LUVOCO Suave',d:'Café funcional LUVOCO intensidad suave. Con Ganoderma Lucidum. 20 sobres.',precioDistrib:110900,precioPublico:147900,pv:15.0,cv:14.0},
+  {v:'luvoco_medio',cod:'818',cat:'luvoco',icon:'🔥',t:'LUVOCO Medio',d:'Café funcional LUVOCO intensidad media. Con Ganoderma Lucidum. 20 sobres.',precioDistrib:110900,precioPublico:147900,pv:15.0,cv:14.0},
+  {v:'luvoco_fuerte',cod:'819',cat:'luvoco',icon:'🔥',t:'LUVOCO Fuerte',d:'Café funcional LUVOCO intensidad fuerte. Con Ganoderma Lucidum. 20 sobres.',precioDistrib:110900,precioPublico:147900,pv:15.0,cv:14.0}
+];
+
+// Formatear precio colombiano
+function fmtCOP(n){ return '$' + n.toLocaleString('es-CO'); }
+
+// ─── DATA OPCIONES ────────────────────────────────────────
+const D = {
+  sensacion:[
+    {v:'natural',icon:'🌿',t:'Natural y puro'},
+    {v:'energia',icon:'⚡',t:'Energía y vitalidad'},
+    {v:'bienestar',icon:'✨',t:'Bienestar y equilibrio'},
+    {v:'confianza',icon:'💪',t:'Confianza y fuerza'},
+    {v:'paz',icon:'🧘',t:'Paz y armonía'},
+    {v:'transformacion',icon:'🦋',t:'Transformación'}
+  ],
+  clienteTipo:[
+    {v:'mujeres35',icon:'👩',t:'Mujeres 35-55 años',d:'Con problemas hormonales o energía'},
+    {v:'familia',icon:'👨‍👩‍👧',t:'Familias',d:'Que buscan salud integral'},
+    {v:'jovenes',icon:'🧑',t:'Jóvenes 20-35',d:'Activos y conscientes de su salud'},
+    {v:'adultos',icon:'👴',t:'Adultos mayores',d:'Que quieren más vitalidad y movilidad'},
+    {v:'deportistas',icon:'🏃',t:'Deportistas',d:'Que buscan rendimiento y recuperación'},
+    {v:'emprendedores',icon:'💼',t:'Emprendedores',d:'Con poco tiempo y mucho estrés'},
+    {v:'enfermos_cronicos',icon:'🏥',t:'Personas con enfermedades crónicas',d:'Diabetes, hipertensión, artritis, tiroides'},
+    {v:'enfermos_severos',icon:'🎗️',t:'Personas con enfermedades severas',d:'Cáncer, lupus, fibromialgia, esclerosis'},
+    {v:'mujeres_hormonal',icon:'🌸',t:'Mujeres en menopausia/perimenopausia',d:'Bochornos, insomnio, cambios hormonales'},
+    {v:'ninos_bebes',icon:'👶',t:'Madres con niños pequeños',d:'Lactancia, defensas, nutrición infantil'}
+  ],
+  valorPersonal:[
+    {v:'honestidad',icon:'🔍',t:'Honestidad'},
+    {v:'familia',icon:'❤️',t:'Familia'},
+    {v:'crecimiento',icon:'📈',t:'Crecimiento'},
+    {v:'servicio',icon:'🤝',t:'Servicio'},
+    {v:'libertad',icon:'🕊️',t:'Libertad'},
+    {v:'salud',icon:'💚',t:'Salud'}
+  ],
+  estiloNombre:[
+    {v:'disruptivo',icon:'💥',t:'Disruptivo y rebelde',d:'Que rompa esquemas y llame la atención'},
+    {v:'minimalista',icon:'⬜',t:'Minimalista y elegante',d:'Simple, sofisticado, menos es más'},
+    {v:'natural',icon:'🌿',t:'Natural y orgánico',d:'Que evoque naturaleza, tierra, raíces'},
+    {v:'cientifico',icon:'🔬',t:'Científico y profesional',d:'Que transmita respaldo, confianza técnica'},
+    {v:'mistico',icon:'🔮',t:'Místico y ancestral',d:'Que conecte con sabiduría milenaria oriental'},
+    {v:'moderno',icon:'⚡',t:'Moderno y tech',d:'Que suene innovador, actual, digital'},
+    {v:'calido',icon:'☀️',t:'Cálido y cercano',d:'Que se sienta como un abrazo, familiar'},
+    {v:'premium',icon:'💎',t:'Premium y lujoso',d:'Que suene exclusivo, de alto nivel'},
+    {v:'femenino',icon:'🌸',t:'Femenino y empoderado',d:'Que conecte con mujeres fuertes'},
+    {v:'universal',icon:'🌍',t:'Universal e internacional',d:'Que funcione en cualquier idioma y país'}
+  ],
+  personalidad:[
+    {v:'cercana',icon:'🤗',t:'Cercana y cálida',d:'Como un amigo de confianza'},
+    {v:'experta',icon:'🎓',t:'Experta y educativa',d:'Informa y enseña con autoridad'},
+    {v:'inspiradora',icon:'✨',t:'Inspiradora y motivadora',d:'Impulsa a vivir mejor'},
+    {v:'premium',icon:'💎',t:'Premium y sofisticada',d:'Exclusiva y de alta calidad'}
+  ],
+  edad:[
+    {v:'18-30',icon:'🧑',t:'18 - 30 años'},
+    {v:'30-45',icon:'👩',t:'30 - 45 años'},
+    {v:'45-60',icon:'👩‍🦳',t:'45 - 60 años'},
+    {v:'60+',icon:'👴',t:'60 años en adelante'},
+    {v:'todas',icon:'👥',t:'Todas las edades'}
+  ],
+  problemaSalud:[
+    {v:'energia',icon:'🔋',t:'Falta de energía',d:'Cansancio crónico y fatiga'},
+    {v:'peso',icon:'⚖️',t:'Control de peso',d:'Sobrepeso o dificultad para bajar'},
+    {v:'sueno',icon:'😴',t:'Problemas de sueño',d:'Insomnio o sueño no reparador'},
+    {v:'estres',icon:'😰',t:'Estrés y ansiedad',d:'Tensión mental y emocional'},
+    {v:'digestivo',icon:'🫀',t:'Problemas digestivos',d:'Inflamación, colon irritable'},
+    {v:'inmune',icon:'🛡️',t:'Defensas bajas',d:'Se enferman seguido'},
+    {v:'hormonal',icon:'⚖️',t:'Desbalance hormonal',d:'Menopausia, tiroides, etc.'},
+    {v:'articulaciones',icon:'🦴',t:'Dolor articular',d:'Artritis, inflamación, movilidad'},
+    {v:'cancer',icon:'🎗️',t:'Cáncer (coadyuvante)',d:'Complemento a tratamiento médico'},
+    {v:'diabetes',icon:'💉',t:'Diabetes',d:'Regulación de azúcar en sangre'},
+    {v:'hipertension',icon:'❤️‍🩹',t:'Hipertensión arterial',d:'Presión alta, circulación'},
+    {v:'autoinmune',icon:'🧬',t:'Enfermedades autoinmunes',d:'Lupus, esclerosis, fibromialgia'},
+    {v:'respiratorio',icon:'🫁',t:'Problemas respiratorios',d:'Asma, bronquitis, alergias'},
+    {v:'piel',icon:'✨',t:'Problemas de piel',d:'Acné, dermatitis, vitíligo, psoriasis'},
+    {v:'capilar',icon:'💇',t:'Caída de cabello',d:'Debilitamiento, puntas abiertas'},
+    {v:'sexual',icon:'🔥',t:'Salud sexual y reproductiva',d:'Vitalidad, libido, testosterona'},
+    {v:'renal',icon:'🫘',t:'Problemas renales',d:'Retención, infecciones urinarias'},
+    {v:'hepatico',icon:'🫀',t:'Problemas hepáticos',d:'Hígado graso, hepatitis, detox'}
+  ],
+  importancia:[
+    {v:'natural',icon:'🌿',t:'Que sea 100% natural'},
+    {v:'resultados',icon:'📈',t:'Que dé resultados reales'},
+    {v:'precio',icon:'💰',t:'Precio accesible'},
+    {v:'ciencia',icon:'🔬',t:'Respaldo científico'},
+    {v:'confianza',icon:'🤝',t:'Marca confiable'},
+    {v:'envio',icon:'📦',t:'Envío rápido y seguro'}
+  ],
+  logro:[
+    {v:'energia',icon:'⚡',t:'Tener más energía'},
+    {v:'peso',icon:'🎯',t:'Bajar de peso'},
+    {v:'dormir',icon:'😴',t:'Dormir mejor'},
+    {v:'inmunidad',icon:'💪',t:'Fortalecer sus defensas'},
+    {v:'longevidad',icon:'🌟',t:'Vivir más y mejor'},
+    {v:'equilibrio',icon:'🧘',t:'Sentirse en equilibrio'}
+  ],
+  canalVenta:[
+    {v:'instagram',icon:'📸',t:'Instagram'},
+    {v:'whatsapp',icon:'💬',t:'WhatsApp / Catálogos'},
+    {v:'tiktok',icon:'🎵',t:'TikTok'},
+    {v:'tienda',icon:'🛒',t:'Tienda online propia'},
+    {v:'facebook',icon:'👥',t:'Facebook / Marketplace'},
+    {v:'referidos',icon:'🤝',t:'Boca a boca / Referidos'}
+  ],
+  estilo:[
+    {v:'minimalista',icon:'⬜',t:'Minimalista y limpio',d:'Simple, elegante, moderno'},
+    {v:'natural',icon:'🍃',t:'Natural y orgánico',d:'Hojas, texturas, tierra, verde'},
+    {v:'premium',icon:'💎',t:'Premium y lujoso',d:'Dorado, oscuro, sofisticado'},
+    {v:'vibrante',icon:'🌈',t:'Vibrante y energético',d:'Colores fuertes, dinámico, joven'}
+  ],
+  colores:[
+    {v:'verde',icon:'🟢',t:'Verde'},
+    {v:'dorado',icon:'🟡',t:'Dorado'},
+    {v:'blanco',icon:'⬜',t:'Blanco'},
+    {v:'azul',icon:'🔵',t:'Azul'},
+    {v:'morado',icon:'🟣',t:'Morado'},
+    {v:'terra',icon:'🟤',t:'Terra / Café'},
+    {v:'rosa',icon:'🌸',t:'Rosa'},
+    {v:'negro',icon:'⬛',t:'Negro'}
+  ]
+};
+
+let cur = 0;
+const TOTAL = 6;
+let namesData = [];
+let selectedName = null;
+let generatedKit = '';
+let currentCatFilter = 'todos';
+
+// ─── GRID BUILDER ────────────────────────────────────────
+function mkOpt(item, name, multi, maxSel) {
+  const d = document.createElement('div');
+  d.className = 'opt';
+  if (item.t && item.d) {
+    d.innerHTML = `<input type="${multi?'checkbox':'radio'}" name="${name}" value="${item.v}">
+      ${item.icon?`<span class="opt-icon">${item.icon}</span>`:''}
+      <span class="opt-text">${item.t}</span>
+      <span class="opt-desc">${item.d}</span>`;
+  } else {
+    d.innerHTML = `<input type="${multi?'checkbox':'radio'}" name="${name}" value="${item.v}">
+      ${item.icon?`<span class="opt-icon">${item.icon}</span>`:''}
+      <span class="opt-text">${item.t}</span>`;
+  }
+  d.addEventListener('click', () => {
+    if (!multi) {
+      document.querySelectorAll(`[data-grp="${name}"]`).forEach(x=>x.classList.remove('sel'));
+      d.classList.add('sel');
+      d.querySelector('input').checked = true;
+    } else {
+      const cur2 = Array.from(document.querySelectorAll(`[data-grp="${name}"].sel`)).length;
+      if (!d.classList.contains('sel') && maxSel && cur2 >= maxSel) {
+        showToast(`Máximo ${maxSel} opciones`,'error'); return;
+      }
+      d.classList.toggle('sel');
+      d.querySelector('input').checked = d.classList.contains('sel');
+    }
+  });
+  d.dataset.grp = name;
+  return d;
+}
+
+function buildGrid(id, items, name, multi, maxSel) {
+  const c = document.getElementById(id); if (!c) return;
+  c.innerHTML = '';
+  items.forEach(item => c.appendChild(mkOpt(item, name, multi, maxSel)));
+}
+
+// ─── BUILD PRODUCT GRID ──────────────────────────────────
+function buildProductGrid(filter) {
+  const c = document.getElementById('productosGrid');
+  if (!c) return;
+  c.innerHTML = '';
+  const filtered = filter === 'todos' ? PRODUCTOS_GE : PRODUCTOS_GE.filter(p => p.cat === filter);
+  filtered.forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'prod-card';
+    d.dataset.cat = item.cat;
+    d.dataset.val = item.v;
+    // Check if was previously selected
+    if (document.querySelector(`.prod-card[data-val="${item.v}"].sel`)) {
+      d.classList.add('sel');
+    }
+    d.innerHTML = `<input type="checkbox" name="productos" value="${item.v}" ${selectedProducts.has(item.v)?'checked':''}>
+      <div class="prod-icon">${item.icon}</div>
+      <div class="prod-name">${item.t}</div>
+      <div class="prod-desc">${item.d}</div>
+      <div class="prod-prices">
+        <span class="price-tag price-distrib">Distrib: ${fmtCOP(item.precioDistrib)}</span>
+        <span class="price-tag price-public">Público: ${fmtCOP(item.precioPublico)}</span>
+      </div>`;
+    if (selectedProducts.has(item.v)) d.classList.add('sel');
+    d.addEventListener('click',()=>{
+      d.classList.toggle('sel');
+      d.querySelector('input').checked = d.classList.contains('sel');
+      if (d.classList.contains('sel')) {
+        selectedProducts.add(item.v);
+      } else {
+        selectedProducts.delete(item.v);
+      }
+    });
+    c.appendChild(d);
+  });
+}
+
+let selectedProducts = new Set();
+
+function filterProducts(cat) {
+  currentCatFilter = cat;
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  buildProductGrid(cat);
+}
+
+function getSel(name, multi) {
+  if (multi) return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(x=>x.value);
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : '';
+}
+function getTxt(name, multi, data) {
+  const vals = multi ? getSel(name,true) : [getSel(name,false)];
+  return vals.map(v=>{ const f=data.find(x=>x.v===v); return f?f.t:v; }).filter(Boolean).join(', ');
+}
+
+// Get selected products with full details
+function getSelectedProductsDetails() {
+  return PRODUCTOS_GE.filter(p => selectedProducts.has(p.v));
+}
+
+function getSelectedProductsText() {
+  return getSelectedProductsDetails().map(p => p.t).join(', ');
+}
+
+function getSelectedProductsPriceTable() {
+  const prods = getSelectedProductsDetails();
+  if (!prods.length) return 'No hay productos seleccionados';
+  return prods.map(p =>
+    `- ${p.t} (Cód. ${p.cod}) → Precio Distribuidor: ${fmtCOP(p.precioDistrib)} COP | Precio Público: ${fmtCOP(p.precioPublico)} COP | PV: ${p.pv} | CV: ${p.cv}`
+  ).join('\n');
+}
+
+// ─── NAVIGATION ──────────────────────────────────────────
+function showStep(n) {
+  document.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('active',i===n));
+  const pct = (n/(TOTAL-1))*100;
+  document.getElementById('progBar').style.width = pct+'%';
+  for (let i=0;i<TOTAL;i++) {
+    const dot = document.getElementById('dot'+i);
+    const dl = document.getElementById('dl'+i);
+    if (!dot) continue;
+    dot.classList.toggle('active', i===n);
+    dot.classList.toggle('done', i<n);
+    dl?.classList.toggle('active', i===n);
+  }
+  if (n === 5) buildResumen();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goNext(from) {
+  if (!validate(from)) return;
+  cur = from+1; showStep(cur);
+}
+function goPrev(from) { cur=from-1; showStep(cur); }
+
+function validate(n) {
+  switch(n) {
+    case 0:
+      if (!selectedName) { showToast('Selecciona un nombre para tu marca','error'); return false; }
+      return true;
+    case 1:
+      if (!document.getElementById('motivacion').value.trim()) { showToast('Cuéntanos tu motivación','error'); return false; }
+      if (!document.getElementById('historia').value.trim()) { showToast('Cuéntanos tu historia con los productos','error'); return false; }
+      return true;
+    case 2:
+      if (!getSel('problemaSalud',true).length) { showToast('Selecciona al menos un problema de salud','error'); return false; }
+      return true;
+    case 3:
+      if (!selectedProducts.size) { showToast('Selecciona al menos un producto','error'); return false; }
+      return true;
+    case 4: return true;
+    case 5: return true;
+    default: return true;
+  }
+}
+
+// ─── TOAST ───────────────────────────────────────────────
+function showToast(msg, type='info') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = `toast ${type} show`;
+  setTimeout(()=>t.classList.remove('show'), 3500);
+}
+
+// ─── CLAUDE API (via Netlify Function proxy) ─────────────
+async function callClaude(prompt, maxTok=3000) {
+  let key = document.getElementById('apiKey').value.trim();
+  if (!key) throw new Error('Falta la API Key de Anthropic');
+
+  // Sanitizar la API key — eliminar caracteres no-ASCII (guiones largos, etc.)
+  key = key.replace(/[^\x20-\x7E]/g, '-');
+
+  const proxyUrl = '/api/claude';
+
+  const res = await fetch(proxyUrl, {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ apiKey: key, prompt, maxTokens: maxTok })
+  });
+
+  if (!res.ok) {
+    const e = await res.json().catch(()=>({}));
+    throw new Error(e?.error?.message || e?.error || `Error ${res.status}`);
+  }
+  const data = await res.json();
+  return data.content?.filter(b=>b.type==='text').map(b=>b.text).join('') || '';
+}
+
+// ─── GENERATE NAMES ──────────────────────────────────────
+async function generateNames() {
+  const nombre = document.getElementById('nombrePersona').value.trim();
+  const apiKey = document.getElementById('apiKey').value.trim();
+  if (!nombre) { showToast('Ingresa tu nombre primero','error'); return; }
+  if (!apiKey) { showToast('Ingresa tu API Key de Anthropic','error'); return; }
+
+  const sensacion = getTxt('sensacion',false,D.sensacion);
+  const cliente = getTxt('clienteTipo',true,D.clienteTipo);
+  const valor = getTxt('valorPersonal',false,D.valorPersonal);
+  const estiloNombre = getTxt('estiloNombre',false,D.estiloNombre);
+  const palabraLibre = document.getElementById('palabraLibre').value.trim();
+
+  const btn = document.getElementById('genNamesBtn');
+  btn.disabled = true; btn.textContent = '⏳ Generando 10 nombres...';
+
+  try {
+    const prompt = `Eres un experto en branding y naming para marcas de salud y bienestar en Latinoamérica. Tienes experiencia creando nombres icónicos como Biotiva, Zenful, NutraVida, etc.
+
+Un nuevo socio de GanoExcel quiere crear su marca de ecommerce de salud natural. Genera EXACTAMENTE 10 opciones de nombres de marca basadas en esta información:
+
+- Nombre del socio: ${nombre}
+- Sensación que quiere transmitir: ${sensacion || 'bienestar y naturalidad'}
+- Cliente(s) principal(es): ${cliente || 'mujeres adultas'}
+- Valor personal que lo define: ${valor || 'salud y familia'}
+- ESTILO DEL NOMBRE (MUY IMPORTANTE): ${estiloNombre || 'moderno y elegante'}
+- Palabras o conceptos de interés: ${palabraLibre || 'ninguno especificado'}
+
+CONTEXTO: La marca venderá productos naturales de salud con base en el hongo Ganoderma (GanoExcel). Los productos incluyen café, cápsulas, té, colágeno, productos de cuidado personal y suplementos naturales.
+
+INSTRUCCIÓN CLAVE SOBRE EL ESTILO "${estiloNombre || 'moderno'}":
+- Cada nombre debe reflejar claramente este estilo
+- Si es "Disruptivo": nombres provocadores, anti-establishment, que rompan la industria (ej: BreakWell, Cruda Verdad, NoFarma)
+- Si es "Minimalista": nombres cortos, limpios, una sola palabra elegante (ej: Nōva, Savia, Lūm)
+- Si es "Natural": que evoque bosques, raíces, hojas, tierra (ej: Raíz Viva, Hoja Santa, TerraNutri)
+- Si es "Científico": con sufijos/prefijos técnicos (ej: BioNutra, GanoTech, VitaCell)
+- Si es "Místico": sabiduría ancestral, oriente, magia (ej: Lingzhi, Reishi Temple, Ancestral)
+- Si es "Moderno": suene a startup, tech, app (ej: Nutrix, Wellbe, Ganō)
+- Si es "Cálido": que abrace, familiar, cercano (ej: Mi Bienestar, Abrazando Salud, Tu Esencia)
+- Si es "Premium": lujo, exclusividad (ej: Maison Verte, Élan Vital, Aurum Health)
+- Si es "Femenino": empoderado, fuerte, bello (ej: Florecer, Luna Vital, Diosa Interior)
+- Si es "Universal": que funcione global (ej: Vivō, Zentra, NuLife)
+
+Responde ÚNICAMENTE con un JSON válido, sin texto adicional, sin markdown, sin explicaciones:
+[
+  {"nombre":"Nombre1","razon":"Por qué funciona (1 frase corta)","username":"@sugerencia","eslogan":"Máx 6 palabras"},
+  {"nombre":"Nombre2","razon":"...","username":"@...","eslogan":"..."},
+  {"nombre":"Nombre3","razon":"...","username":"@...","eslogan":"..."},
+  {"nombre":"Nombre4","razon":"...","username":"@...","eslogan":"..."},
+  {"nombre":"Nombre5","razon":"...","username":"@...","eslogan":"..."},
+  {"nombre":"Nombre6","razon":"...","username":"@...","eslogan":"..."},
+  {"nombre":"Nombre7","razon":"...","username":"@...","eslogan":"..."},
+  {"nombre":"Nombre8","razon":"...","username":"@...","eslogan":"..."},
+  {"nombre":"Nombre9","razon":"...","username":"@...","eslogan":"..."},
+  {"nombre":"Nombre10","razon":"...","username":"@...","eslogan":"..."}
+]
+
+Reglas para los nombres:
+- Cortos (1-3 palabras máximo)
+- Fáciles de pronunciar en español
+- Memorables y únicos
+- Que reflejen el estilo "${estiloNombre || 'moderno'}" pedido
+- Pueden ser en español, inglés, italiano, japonés o combinaciones creativas
+- NO uses nombres de marcas existentes conocidas
+- Varía los nombres: que no todos suenen igual, explora distintas direcciones dentro del estilo`;
+
+    const raw = await callClaude(prompt, 2000);
+    const clean = raw.replace(/```json|```/g,'').trim();
+    namesData = JSON.parse(clean);
+
+    const container = document.getElementById('nameCards');
+    container.innerHTML = '';
+    namesData.forEach((n, i) => {
+      const card = document.createElement('div');
+      card.className = 'name-card';
+      card.innerHTML = `<div class="nc-name">${n.nombre}</div>
+        <div class="nc-why">${n.razon}</div>
+        <div class="nc-tag">${n.eslogan} · ${n.username}</div>`;
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.name-card').forEach(c=>c.classList.remove('sel'));
+        card.classList.add('sel');
+        selectedName = n;
+        document.getElementById('selectedNameText').textContent = n.nombre;
+        document.getElementById('selectedNameWhy').textContent = `${n.eslogan} · ${n.username}`;
+        document.getElementById('selectedNameDisplay').style.display = 'block';
+        document.getElementById('nextFromName').disabled = false;
+      });
+      container.appendChild(card);
+    });
+
+    document.getElementById('namesContainer').style.display = 'block';
+    btn.textContent = '🔄 Regenerar 10 nombres';
+    btn.disabled = false;
+    showToast('¡10 nombres generados! Elige el que más te guste','success');
+  } catch(e) {
+    btn.disabled = false;
+    btn.textContent = '✨ Generar opciones de nombre con IA';
+    showToast('Error: ' + e.message, 'error');
+  }
+}
+
+// ─── GENERATE IMAGE GUIDE ────────────────────────────────
+async function generateImageGuide() {
+  const apiKey = document.getElementById('apiKey').value.trim();
+  if (!apiKey) { showToast('Ingresa tu API Key de Anthropic','error'); return; }
+  if (!selectedName) { showToast('Primero selecciona el nombre de tu marca en el Paso 1','error'); return; }
+
+  const estilo = getTxt('estilo',false,D.estilo);
+  const colores = getTxt('colores',true,D.colores);
+  const elemento = document.getElementById('elementoVisual').value.trim();
+  const marca = selectedName.nombre;
+  const eslogan = selectedName.eslogan;
+  const problemas = getTxt('problemaSalud',true,D.problemaSalud);
+  const clienteTipo = getTxt('clienteTipo',true,D.clienteTipo);
+  const edad = getTxt('edad',false,D.edad);
+  const prodsSeleccionados = getSelectedProductsDetails();
+  const beneficiosResumen = prodsSeleccionados.slice(0,5).map(p => `${p.t}: ${p.d}`).join(' | ');
+  const brandCtx = `Marca: "${marca}" | Eslogan: "${eslogan}" | Estilo: ${estilo||'natural'} | Colores: ${colores||'verde y dorado'} | Elemento: ${elemento||'ninguno'} | Cliente: ${clienteTipo||'mujeres adultas'} | Edad: ${edad||'30-55'} | Dolores: ${problemas||'energía, estrés'} | Productos: ${beneficiosResumen}`;
+
+  const btn = document.getElementById('genImgBtn');
+  btn.disabled = true;
+  const container = document.getElementById('imgGuideContent');
+  container.innerHTML = '';
+
+  try {
+    // ═══ PARTE 1: Paleta + Tipografía + Logo + Perfil + Banner ═══
+    btn.textContent = '⏳ Parte 1/2: Identidad visual...';
+    const p1 = `Eres director de arte para marcas de salud en Latinoamérica. TODO en ESPAÑOL.
+${brandCtx}
+Genera JSON puro (sin markdown ni backticks):
+{"paleta":{"principal":"#hex","secundario":"#hex","acento":"#hex","fondo_claro":"#hex","fondo_oscuro":"#hex","texto":"#hex"},"tipografia":{"titulo":"Google Font","cuerpo":"Google Font","nota":"Razón en español"},"piezas":[{"titulo":"Logo Principal","emoji":"🎨","descripcion":"Qué comunica (español)","prompt_dalle":"DALL-E 3 español 2 frases","prompt_midjourney":"Midjourney español --ar --style","prompt_gemini":"Gemini español","instrucciones_canva":"Canva paso a paso español"},{"titulo":"Foto de Perfil Instagram","emoji":"📸","descripcion":"...","prompt_dalle":"...","prompt_midjourney":"...","prompt_gemini":"...","instrucciones_canva":"..."},{"titulo":"Banner / Portada Redes","emoji":"🖼️","descripcion":"...","prompt_dalle":"...","prompt_midjourney":"...","prompt_gemini":"...","instrucciones_canva":"..."}]}`;
+    const raw1 = await callClaude(p1, 2000);
+    const guia1 = JSON.parse(raw1.replace(/```json|```/g,'').trim());
+
+    // Render paleta
+    let palHtml = `<strong style="color:#4ade80;font-size:.85rem">🎨 Paleta de Colores</strong><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">`;
+    for (const [k,v] of Object.entries(guia1.paleta)) palHtml += `<div style="text-align:center"><div style="width:48px;height:48px;border-radius:10px;background:${v};border:1px solid #1f3d2a"></div><div style="font-size:.7rem;color:#6b7280;margin-top:4px">${k}</div><div style="font-size:.7rem;color:#9ca3af">${v}</div></div>`;
+    palHtml += '</div>';
+    const palDiv = document.createElement('div'); palDiv.style.cssText='background:#081109;border:1px solid #1f3d2a;border-radius:12px;padding:16px'; palDiv.innerHTML=palHtml; container.appendChild(palDiv);
+
+    // Render tipografía
+    const tDiv = document.createElement('div'); tDiv.style.cssText='background:#081109;border:1px solid #1f3d2a;border-radius:12px;padding:16px';
+    tDiv.innerHTML = `<strong style="color:#4ade80;font-size:.85rem">🔤 Tipografía</strong><div style="font-size:.82rem;color:#9ca3af;margin-top:6px">Título: <strong style="color:#d1d5db">${guia1.tipografia.titulo}</strong> · Cuerpo: <strong style="color:#d1d5db">${guia1.tipografia.cuerpo}</strong></div><div style="font-size:.78rem;color:#6b7280;margin-top:4px;font-style:italic">${guia1.tipografia.nota}</div>`;
+    container.appendChild(tDiv);
+    guia1.piezas.forEach(p => container.appendChild(renderPieza(p)));
+    document.getElementById('imgResults').style.display = 'block';
+
+    // ═══ PARTE 2: 3 Posts Persuasivos ═══
+    btn.textContent = '⏳ Parte 2/2: Posts persuasivos...';
+    const p2 = `Eres copywriter y director de arte para salud en Latinoamérica. TODO en ESPAÑOL.
+${brandCtx}
+Genera 3 posts de FRASES PERSUASIVAS que atacan el dolor emocional. Formato: frase emocional + imagen de PERSONA (NO productos) + 3-5 beneficios reales del catálogo GanoExcel. Cada post ataca un dolor DIFERENTE de: ${problemas}
+JSON puro (sin markdown):
+{"piezas":[{"titulo":"Post Persuasivo — Dolor 1","emoji":"💔","descripcion":"Qué dolor ataca","frase_principal":"Frase emocional 1-2 frases","beneficios_lista":"✓ Ben1 ✓ Ben2 ✓ Ben3","prompt_dalle":"DALL-E persona con dolor, NO productos, español","prompt_midjourney":"Midjourney persona dolor --ar 4:5 --style raw español","prompt_gemini":"Gemini imagen persona+frase español","prompt_video_ia":"Kling/Sora/Runway video 5-10seg persona dolor→mejor, cámara, transición, español","instrucciones_canva":"Canva: frase arriba, persona centro, beneficios abajo, español"},{"titulo":"Post Persuasivo — Dolor 2","emoji":"😰","descripcion":"...","frase_principal":"...","beneficios_lista":"...","prompt_dalle":"...","prompt_midjourney":"...","prompt_gemini":"...","prompt_video_ia":"...","instrucciones_canva":"..."},{"titulo":"Post Persuasivo — Dolor 3","emoji":"😔","descripcion":"...","frase_principal":"...","beneficios_lista":"...","prompt_dalle":"...","prompt_midjourney":"...","prompt_gemini":"...","prompt_video_ia":"...","instrucciones_canva":"..."}]}`;
+    const raw2 = await callClaude(p2, 2500);
+    const guia2 = JSON.parse(raw2.replace(/```json|```/g,'').trim());
+    guia2.piezas.forEach(p => container.appendChild(renderPieza(p)));
+
+    window._imgGuide = { paleta:guia1.paleta, tipografia:guia1.tipografia, piezas:[...guia1.piezas,...guia2.piezas] };
+    btn.textContent = '🔄 Regenerar guía visual'; btn.disabled = false;
+    showToast('¡Guía visual completa generada!','success');
+  } catch(e) {
+    btn.disabled = false; btn.textContent = '🎨 Generar guía visual con IA';
+    showToast('Error: ' + e.message, 'error');
+  }
+}
+
+function renderPieza(p) {
+  const d = document.createElement('div'); d.style.cssText='background:#081109;border:1px solid #1f3d2a;border-radius:12px;padding:16px';
+  let h = `<strong style="color:#4ade80;font-size:.9rem">${p.emoji} ${p.titulo}</strong>`;
+  if (p.descripcion) h += `<div style="font-size:.8rem;color:#9ca3af;margin-top:6px;line-height:1.5">${p.descripcion}</div>`;
+  if (p.frase_principal) h += `<div style="margin-top:10px;padding:12px;background:#1a0a0a;border:1px solid #4a2020;border-radius:8px"><div style="font-size:.72rem;color:#f87171;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">💔 Frase que ataca el dolor</div><div style="font-size:.95rem;color:#fca5a5;font-weight:700;line-height:1.4;font-style:italic">"${p.frase_principal}"</div></div>`;
+  if (p.beneficios_lista) h += `<div style="margin-top:6px;padding:10px;background:#0a1a0a;border:1px solid #1f3d2a;border-radius:8px"><div style="font-size:.72rem;color:#4ade80;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">✅ Beneficios del producto</div><div style="font-size:.82rem;color:#d1d5db;line-height:1.6">${p.beneficios_lista}</div></div>`;
+  [{k:'prompt_dalle',l:'🖼️ DALL-E 3',c:'#fbbf24'},{k:'prompt_midjourney',l:'🎭 Midjourney',c:'#a78bfa'},{k:'prompt_gemini',l:'✨ Google Gemini',c:'#60a5fa'},{k:'prompt_video_ia',l:'🎬 Video IA (Kling / Sora / Runway)',c:'#f472b6',bg:'#0d0a1a',br:'#2a1f4a'},{k:'instrucciones_canva',l:'🎨 Canva',c:'#22c55e'}].forEach(t=>{
+    if(p[t.k]) h += `<div style="margin-top:6px;padding:10px;background:${t.bg||'#060d0a'};border-radius:8px;border:1px solid ${t.br||'#1a2e22'}"><div style="font-size:.72rem;color:${t.c};text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">${t.l}</div><div style="font-size:.78rem;color:#d1d5db;font-family:monospace;line-height:1.5">${p[t.k]}</div></div>`;
+  });
+  d.innerHTML=h; return d;
+}
+
+// ─── BUILD RESUMEN ────────────────────────────────────────
+function buildResumen() {
+  const el = document.getElementById('resumenData');
+  const nombre = document.getElementById('nombrePersona').value;
+  const marca = selectedName?.nombre || '—';
+  const prods = getSelectedProductsText();
+  const cliente = getTxt('clienteTipo',true,D.clienteTipo);
+  const problemas = getTxt('problemaSalud',true,D.problemaSalud);
+  const nProds = selectedProducts.size;
+  el.innerHTML = `
+    <div style="display:grid;gap:10px">
+      <div><span style="color:#4ade80">👤 Socio:</span> ${nombre}</div>
+      <div><span style="color:#4ade80">🏷️ Marca:</span> ${marca} · ${selectedName?.eslogan||''} · ${selectedName?.username||''}</div>
+      <div><span style="color:#4ade80">🌿 Productos (${nProds}):</span> ${prods||'No seleccionados'}</div>
+      <div><span style="color:#4ade80">👥 Cliente principal:</span> ${cliente}</div>
+      <div><span style="color:#4ade80">💊 Problemas que resuelve:</span> ${problemas}</div>
+      <div><span style="color:#4ade80">🎯 Motivación:</span> ${document.getElementById('motivacion').value.substring(0,100)}...</div>
+    </div>`;
+}
+
+// ─── FULL KIT PROMPT ─────────────────────────────────────
+function buildKitPrompt() {
+  const nombre = document.getElementById('nombrePersona').value;
+  const marca = selectedName?.nombre || '';
+  const eslogan = selectedName?.eslogan || '';
+  const username = selectedName?.username || '';
+  const motivacion = document.getElementById('motivacion').value;
+  const historia = document.getElementById('historia').value;
+  const sueno = document.getElementById('sueno').value;
+  const especial = document.getElementById('especial').value;
+  const personalidad = getTxt('personalidad',false,D.personalidad);
+  const clienteTipo = getTxt('clienteTipo',true,D.clienteTipo);
+  const edad = getTxt('edad',false,D.edad);
+  const problemas = getTxt('problemaSalud',true,D.problemaSalud);
+  const importancia = getTxt('importancia',true,D.importancia);
+  const logro = getTxt('logro',true,D.logro);
+  const ciudad = document.getElementById('ciudad').value;
+  const canales = getTxt('canalVenta',true,D.canalVenta);
+  const estilo = getTxt('estilo',false,D.estilo);
+  const sensacion = getTxt('sensacion',false,D.sensacion);
+  const productosTexto = getSelectedProductsText();
+  const productosPrecios = getSelectedProductsPriceTable();
+
+  return `Eres un experto en branding, marketing digital y ecommerce de salud natural en Latinoamérica. Trabajas para Training Minds, agencia de marketing digital premium.
+
+Genera el KIT DE MARCA COMPLETO para un nuevo socio de GanoExcel que está lanzando su ecommerce de salud y bienestar. Usa TODA la información provista y personaliza cada sección al máximo.
+
+═══════════ DATOS DEL SOCIO ═══════════
+Nombre: ${nombre}
+Nombre de Marca elegido: ${marca}
+Eslogan: ${eslogan}
+Username sugerido: ${username}
+Motivación personal: ${motivacion}
+Historia con los productos: ${historia}
+Sueño/visión: ${sueno}
+Lo especial de sus productos: ${especial}
+Personalidad de marca: ${personalidad}
+Sensación que quiere transmitir: ${sensacion}
+Estilo visual: ${estilo}
+
+Cliente(s) ideal(es): ${clienteTipo} · Edad: ${edad} · Ciudad/País: ${ciudad}
+Problemas que resuelven sus productos: ${problemas}
+Lo que más valoran sus clientes: ${importancia}
+Lo que quieren lograr: ${logro}
+
+Canales de venta: ${canales}
+
+═══════════ PRODUCTOS SELECCIONADOS CON PRECIOS REALES ═══════════
+(Precios oficiales GanoExcel Colombia — Lista de precios vigente)
+
+${productosPrecios}
+
+NOTA IMPORTANTE SOBRE PRECIOS:
+- "Precio Distribuidor" = Precio Vendedor Independiente (el costo para el socio GanoExcel, IVA incluido)
+- "Precio Público" = Precio al Por Menor (precio de venta sugerido al consumidor final, IVA incluido)
+- PV = Puntos de Volumen | CV = Créditos de Volumen (para el plan de compensaciones)
+- El MARGEN DE GANANCIA del socio = Precio Público - Precio Distribuidor
+- Los precios están en PESOS COLOMBIANOS (COP)
+
+Contexto de productos GanoExcel:
+- Todos los productos contienen extracto de Ganoderma Lucidum, un hongo medicinal con más de 4000 años de uso en medicina asiática
+- GanoExcel identifica las 6 variedades más potentes de las 200 existentes y las combina en un extracto único
+- Los productos tienen certificaciones internacionales: ISO 9001, GMP, HACCP, FDA, INVIMA, Halal, entre otras
+- NO son medicamentos — son suplementos dietarios y alimentos funcionales
+- El Ganoderma aporta 150+ antioxidantes y 200+ fitonutrientes
+
+═══════════════════════════════════════
+GENERA EL SIGUIENTE KIT (en español, personalizado, sin frases genéricas):
+
+## SECCIÓN 1: BRIEF DE MARCA COMPLETO 🎯
+- **Por qué** existe ${marca} (Círculo Dorado — Simon Sinek, 2-3 frases poderosas y personales)
+- **Cómo** lo hace ${marca} (metodología y enfoque único)
+- **Qué** ofrece ${marca} (productos y experiencia)
+- **Misión** (frase concreta y accionable)
+- **Visión** (proyección inspiradora a 3 años)
+- **Valores de marca** (lista de 4-5 con 1 frase de cómo se manifiesta cada uno)
+
+## SECCIÓN 2: PROPUESTA DE VALOR 💎
+- Propuesta principal formato Russell Brunson: "Ayudo a ___ a lograr ___ con/sin ___"
+- 4 variantes adicionales de la propuesta de valor
+- Mensaje principal StoryBrand (Donald Miller): frase memorable para la marca
+
+## SECCIÓN 3: PERFIL DEL CLIENTE IDEAL 👤
+Dale un nombre al avatar. Describe:
+- Perfil demográfico y psicográfico completo
+- Sus 3 dolores más profundos (con emoción real)
+- Sus 3 deseos más poderosos
+- Sus miedos al comprar un producto de salud online
+- Qué la haría confiar en ${marca}
+- Qué ha intentado antes sin éxito
+
+## SECCIÓN 4: CÓMO PRESENTAR Y VENDER TUS PRODUCTOS 🌿
+Para CADA producto seleccionado, incluye:
+- **Nombre comercial sugerido** para la tienda de ${marca}
+- **Código GanoExcel:** (incluir el código real)
+- **Descripción de venta** (50-70 palabras, emocional y persuasiva)
+- **3 beneficios clave** para mostrar en la tienda
+- **💰 Precio Distribuidor (tu costo):** incluir el precio real en COP
+- **💰 Precio de Venta al Público:** incluir el precio real en COP
+- **💰 Tu Ganancia por unidad:** calcular la diferencia Público - Distribuidor
+- **Texto para WhatsApp** (mensaje corto para enviar a clientes interesados, incluir el precio público real)
+- **Quién es el cliente ideal** para ese producto específico
+
+## SECCIÓN 5: BIOGRAFÍA Y DESCRIPCIÓN DE MARCA 📝
+- **Bio corta Instagram** (máx 150 caracteres, con emoji, con CTA)
+- **Bio larga Instagram** (máx 300 caracteres)
+- **Bio para WhatsApp Business** (máx 139 caracteres)
+- **Descripción de tienda online** (párrafo de 60-80 palabras, tono ${personalidad})
+- **Tagline oficial** (frase de máx 7 palabras, memorable)
+- **Historia de marca** (párrafo de 80-100 palabras para la página "Acerca de")
+
+## SECCIÓN 6: USERNAME Y PRESENCIA DIGITAL 📲
+- Evalúa y confirma: ${username}
+- 4 opciones alternativas de username con justificación
+- Sugerencia de nombre para cuenta de WhatsApp Business
+- Sugerencia de nombre para tienda online
+
+## SECCIÓN 7: 5 PRIMEROS POSTS PARA REDES 🎬
+Para los canales: ${canales}
+Escribe 5 copies completos listos para publicar. Cada uno con:
+- Tipo de post (educativo / testimonio / producto / motivacional / historia)
+- Framework usado (PAS, AIDA, StoryBrand, BAB, Hook-Story-Offer)
+- El copy completo listo para copiar y pegar (con emojis, formato real de Instagram/TikTok)
+- CTA claro al final
+Cada post debe ser diferente y conectar con los problemas de ${edad} que sufren ${problemas}.
+
+## SECCIÓN 8: TABLA DE PRECIOS Y MÁRGENES 💰
+Genera una tabla resumen con TODOS los productos seleccionados que incluya:
+- Nombre del producto
+- Código GanoExcel
+- Precio Distribuidor (COP)
+- Precio Público (COP)
+- Ganancia por unidad (COP)
+- PV y CV
+Al final incluye una nota sobre cómo funciona el margen: "Tu inversión es el Precio Distribuidor. Tu ingreso es el Precio Público. La diferencia es tu ganancia directa por cada venta."`;
+}
+
+// ─── GENERATE FULL KIT (split into 2 calls for Netlify timeout) ──
+async function generateFullKit() {
+  const loader = document.getElementById('loadingWrap');
+  const loadText = document.getElementById('loadingText');
+  const loadStep = document.getElementById('loadingStep');
+  loader.classList.add('show');
+  loadText.textContent = 'La IA está construyendo tu kit completo de marca...';
+
+  try {
+    // ── PARTE 1: Brief, Propuesta, Cliente, Productos (Secciones 1-4) ──
+    loadStep.textContent = 'Parte 1/2: Brief, propuesta de valor y productos...';
+    const baseContext = buildBaseContext();
+    
+    const prompt1 = `${baseContext}
+
+GENERA LAS SIGUIENTES SECCIONES (en español, personalizado, sin frases genéricas):
+
+## SECCIÓN 1: BRIEF DE MARCA COMPLETO 🎯
+- **Por qué** existe ${selectedName?.nombre} (Círculo Dorado — Simon Sinek, 2-3 frases poderosas y personales)
+- **Cómo** lo hace ${selectedName?.nombre} (metodología y enfoque único)
+- **Qué** ofrece ${selectedName?.nombre} (productos y experiencia)
+- **Misión** (frase concreta y accionable)
+- **Visión** (proyección inspiradora a 3 años)
+- **Valores de marca** (lista de 4-5 con 1 frase de cómo se manifiesta cada uno)
+
+## SECCIÓN 2: PROPUESTA DE VALOR 💎
+- Propuesta principal formato Russell Brunson: "Ayudo a ___ a lograr ___ con/sin ___"
+- 4 variantes adicionales de la propuesta de valor
+- Mensaje principal StoryBrand (Donald Miller): frase memorable para la marca
+
+## SECCIÓN 3: PERFIL DEL CLIENTE IDEAL 👤
+Dale un nombre al avatar. Describe:
+- Perfil demográfico y psicográfico completo
+- Sus 3 dolores más profundos (con emoción real)
+- Sus 3 deseos más poderosos
+- Sus miedos al comprar un producto de salud online
+- Qué la haría confiar en ${selectedName?.nombre}
+- Qué ha intentado antes sin éxito
+
+## SECCIÓN 4: CÓMO PRESENTAR Y VENDER TUS PRODUCTOS 🌿
+Para CADA producto seleccionado, incluye:
+- **Nombre comercial sugerido** para la tienda de ${selectedName?.nombre}
+- **Código GanoExcel:** (incluir el código real)
+- **Descripción de venta** (50-70 palabras, emocional y persuasiva)
+- **3 beneficios clave** para mostrar en la tienda
+- **Precio Distribuidor (tu costo):** incluir el precio real en COP
+- **Precio de Venta al Público:** incluir el precio real en COP
+- **Tu Ganancia por unidad:** calcular la diferencia Público - Distribuidor
+- **Texto para WhatsApp** (mensaje corto para enviar a clientes interesados, incluir el precio público real)
+- **Quién es el cliente ideal** para ese producto específico`;
+
+    const part1 = await callClaude(prompt1, 4000);
+
+    // ── PARTE 2: Biografías, Username, Posts, Tabla de precios (Secciones 5-8) ──
+    loadStep.textContent = 'Parte 2/2: Biografías, posts y tabla de precios...';
+    
+    const personalidad = getTxt('personalidad',false,D.personalidad);
+    const canales = getTxt('canalVenta',true,D.canalVenta);
+    const edad = getTxt('edad',false,D.edad);
+    const problemas = getTxt('problemaSalud',true,D.problemaSalud);
+    const username = selectedName?.username || '';
+    const productosPrecios = getSelectedProductsPriceTable();
+
+    const prompt2 = `${baseContext}
+
+GENERA LAS SIGUIENTES SECCIONES (en español, personalizado, sin frases genéricas):
+
+## SECCIÓN 5: BIOGRAFÍA Y DESCRIPCIÓN DE MARCA 📝
+- **Bio corta Instagram** (máx 150 caracteres, con emoji, con CTA)
+- **Bio larga Instagram** (máx 300 caracteres)
+- **Bio para WhatsApp Business** (máx 139 caracteres)
+- **Descripción de tienda online** (párrafo de 60-80 palabras, tono ${personalidad})
+- **Tagline oficial** (frase de máx 7 palabras, memorable)
+- **Historia de marca** (párrafo de 80-100 palabras para la página "Acerca de")
+
+## SECCIÓN 6: USERNAME Y PRESENCIA DIGITAL 📲
+- Evalúa y confirma: ${username}
+- 4 opciones alternativas de username con justificación
+- Sugerencia de nombre para cuenta de WhatsApp Business
+- Sugerencia de nombre para tienda online
+
+## SECCIÓN 7: 5 PRIMEROS POSTS PARA REDES 🎬
+Para los canales: ${canales}
+Escribe 5 copies completos listos para publicar. Cada uno con:
+- Tipo de post (educativo / testimonio / producto / motivacional / historia)
+- Framework usado (PAS, AIDA, StoryBrand, BAB, Hook-Story-Offer)
+- El copy completo listo para copiar y pegar (con emojis, formato real de Instagram/TikTok)
+- CTA claro al final
+Cada post debe ser diferente y conectar con los problemas de ${edad} que sufren ${problemas}.
+
+## SECCIÓN 8: TABLA DE PRECIOS Y MÁRGENES 💰
+Genera una tabla resumen con TODOS los productos seleccionados:
+${productosPrecios}
+
+Incluye para cada uno:
+- Nombre del producto
+- Código GanoExcel
+- Precio Distribuidor (COP)
+- Precio Público (COP)
+- Ganancia por unidad (COP)
+- PV y CV
+Al final incluye: "Tu inversión es el Precio Distribuidor. Tu ingreso es el Precio Público. La diferencia es tu ganancia directa por cada venta."`;
+
+    const part2 = await callClaude(prompt2, 4000);
+
+    // Combine both parts
+    generatedKit = part1 + '\n\n' + part2;
+
+    loader.classList.remove('show');
+    document.getElementById('mainCard').style.display = 'none';
+    document.getElementById('resNombre').textContent = selectedName?.nombre || '';
+    renderResult(generatedKit);
+    document.getElementById('resultWrap').classList.add('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+    showToast('¡Kit generado exitosamente!','success');
+  } catch(e) {
+    loader.classList.remove('show');
+    let msg = e.message;
+    if (msg.includes('401')) msg = 'API Key inválida. Verifica en console.anthropic.com';
+    if (msg.includes('529') || msg.includes('overloaded')) msg = 'El servidor está ocupado. Intenta en un momento.';
+    if (msg.includes('502') || msg.includes('504')) msg = 'La generación tomó demasiado tiempo. Intenta de nuevo.';
+    showToast(msg,'error');
+  }
+}
+
+// Build the shared context for both Kit prompts
+function buildBaseContext() {
+  const nombre = document.getElementById('nombrePersona').value;
+  const marca = selectedName?.nombre || '';
+  const eslogan = selectedName?.eslogan || '';
+  const username = selectedName?.username || '';
+  const motivacion = document.getElementById('motivacion').value;
+  const historia = document.getElementById('historia').value;
+  const sueno = document.getElementById('sueno').value;
+  const especial = document.getElementById('especial').value;
+  const personalidad = getTxt('personalidad',false,D.personalidad);
+  const clienteTipo = getTxt('clienteTipo',true,D.clienteTipo);
+  const edad = getTxt('edad',false,D.edad);
+  const problemas = getTxt('problemaSalud',true,D.problemaSalud);
+  const importancia = getTxt('importancia',true,D.importancia);
+  const logro = getTxt('logro',true,D.logro);
+  const ciudad = document.getElementById('ciudad').value;
+  const canales = getTxt('canalVenta',true,D.canalVenta);
+  const estilo = getTxt('estilo',false,D.estilo);
+  const sensacion = getTxt('sensacion',false,D.sensacion);
+  const productosPrecios = getSelectedProductsPriceTable();
+
+  return `Eres un experto en branding, marketing digital y ecommerce de salud natural en Latinoamérica. Trabajas para Training Minds, agencia de marketing digital premium.
+
+Genera contenido para el KIT DE MARCA de un socio de GanoExcel.
+
+═══════════ DATOS DEL SOCIO ═══════════
+Nombre: ${nombre}
+Marca: ${marca} | Eslogan: ${eslogan} | Username: ${username}
+Motivación: ${motivacion}
+Historia con los productos: ${historia}
+Visión a 2 años: ${sueno}
+Lo especial de sus productos: ${especial}
+Personalidad de marca: ${personalidad}
+Sensación: ${sensacion} | Estilo visual: ${estilo}
+
+Cliente(s): ${clienteTipo} | Edad: ${edad} | Ciudad: ${ciudad}
+Problemas: ${problemas}
+Valoran: ${importancia} | Quieren lograr: ${logro}
+Canales: ${canales}
+
+═══════════ PRODUCTOS CON PRECIOS REALES (COP) ═══════════
+${productosPrecios}
+
+NOTA: Precio Distribuidor = costo del socio | Precio Público = venta al consumidor | Margen = Público - Distribuidor
+Todos los productos contienen Ganoderma Lucidum (hongo medicinal, 4000+ años de uso asiático). NO son medicamentos.`;
+}
+
+// ─── RENDER RESULT ───────────────────────────────────────
+function renderResult(raw) {
+  const icons = ['🎯','💎','👤','🌿','📝','📲','🎬','💰'];
+  const sections = raw.split(/^## SECCIÓN \d+:/m).filter(Boolean);
+  const container = document.getElementById('resultSections');
+  container.innerHTML = '';
+
+  sections.forEach((sec, i) => {
+    const lines = sec.trim().split('\n');
+    const head = lines[0].replace(/[🎯💎👤🌿📝📲🎬💰]/g,'').trim();
+    const body = lines.slice(1).join('\n').trim()
+      .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+      .replace(/^- (.*)/gm,'<span style="display:block;padding-left:12px;color:#d1d5db;margin:2px 0">• $1</span>');
+
+    const div = document.createElement('div');
+    div.className = 'res-section';
+    div.innerHTML = `<div class="res-head">
+      <span style="font-size:1.3rem">${icons[i]||'📌'}</span>
+      <h3>${head}</h3>
+    </div><div class="res-body">${body}</div>`;
+    container.appendChild(div);
+  });
+
+  // Visual guide section
+  if (window._imgGuide?.piezas?.length > 0) {
+    const imgDiv = document.createElement('div');
+    imgDiv.className = 'res-section';
+    imgDiv.innerHTML = `<div class="res-head"><span style="font-size:1.3rem">🎨</span><h3>Guía de Identidad Visual</h3></div>
+    <div style="padding:16px 22px;display:flex;flex-direction:column;gap:10px">
+      ${window._imgGuide.piezas.map(p=>`
+        <div style="background:#081109;border:1px solid #1a2e22;border-radius:10px;padding:12px">
+          <strong style="color:#4ade80">${p.emoji} ${p.titulo}</strong>
+          <div style="font-size:.8rem;color:#6b7280;margin-top:6px;font-style:italic">${p.prompt_ia.substring(0,120)}...</div>
+        </div>`).join('')}
+      <p style="color:#6b7280;font-size:.8rem;margin-top:4px">Los prompts completos e instrucciones de Canva están en el Paso 5 del formulario.</p>
+    </div>`;
+    container.appendChild(imgDiv);
+  }
+}
+
+// ─── DOWNLOAD ────────────────────────────────────────────
+function downloadKit() {
+  const marca = selectedName?.nombre || 'MiMarca';
+  const nombre = document.getElementById('nombrePersona').value;
+  const productosTexto = getSelectedProductsText();
+  const fecha = new Date().toLocaleDateString('es-ES');
+
+  // Build a hidden container with formatted content for PDF
+  const pdfContainer = document.createElement('div');
+  pdfContainer.id = 'pdfRender';
+  pdfContainer.style.cssText = 'position:fixed;left:0;top:0;width:794px;background:#fff;color:#1a1a1a;font-family:Georgia,serif;padding:36px 40px;line-height:1.65;font-size:12.5px;z-index:-1;overflow:visible';
+
+  const kitHTML = generatedKit
+    .replace(/## SECCIÓN \d+: (.*)/g, '<h2 style="color:#15803d;margin-top:26px;margin-bottom:8px;border-left:4px solid #22c55e;padding-left:12px;font-size:15px;page-break-before:auto">$1</h2>')
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n/g, '<br>');
+
+  // Visual guide
+  let visualHTML = '';
+  if (window._imgGuide?.piezas?.length > 0) {
+    visualHTML = `<h2 style="color:#15803d;margin-top:26px;border-left:4px solid #22c55e;padding-left:12px;font-size:15px">🎨 Guía de Identidad Visual</h2>`;
+    if (window._imgGuide.paleta) {
+      visualHTML += `<p style="margin:8px 0;font-size:12px"><strong>Paleta:</strong> ${Object.entries(window._imgGuide.paleta).map(([k,v])=>`<span style="display:inline-block;width:14px;height:14px;background:${v};border:1px solid #ccc;border-radius:3px;vertical-align:middle;margin-right:2px"></span>${k}:${v}`).join(' · ')}</p>`;
+    }
+    if (window._imgGuide.tipografia) {
+      visualHTML += `<p style="font-size:12px"><strong>Tipografía:</strong> Títulos: ${window._imgGuide.tipografia.titulo} · Cuerpo: ${window._imgGuide.tipografia.cuerpo}</p>`;
+    }
+    window._imgGuide.piezas.forEach(p => {
+      visualHTML += `<div style="margin:10px 0;padding:8px 10px;border:1px solid #d1d5db;border-radius:6px;background:#f9fafb;font-size:11.5px">
+        <strong style="color:#15803d">${p.emoji} ${p.titulo}</strong><br>
+        <span style="color:#92400e;font-size:10px;font-weight:600">PROMPT IA:</span> <span style="font-family:monospace;font-size:11px">${p.prompt_ia}</span><br>
+        <span style="color:#166534;font-size:10px;font-weight:600">CANVA:</span> <span style="font-size:11px">${p.instrucciones_canva}</span>
+      </div>`;
+    });
+  }
+
+  pdfContainer.innerHTML = `
+    <div style="text-align:center;margin-bottom:24px;padding-bottom:16px;border-bottom:3px solid #22c55e">
+      <div style="font-size:9px;letter-spacing:3px;color:#6b7280;text-transform:uppercase;margin-bottom:6px">Training Minds × GanoExcel</div>
+      <h1 style="color:#16a34a;font-size:22px;margin:0 0 8px">🌿 Kit de Marca Completo</h1>
+      <div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:10px 14px;border-radius:8px;font-size:12px;text-align:left;margin-top:12px">
+        <strong>Marca:</strong> ${marca} · <strong>Eslogan:</strong> ${selectedName?.eslogan||''} · <strong>Username:</strong> ${selectedName?.username||''}<br>
+        <strong>Socio:</strong> ${nombre} · <strong>Fecha:</strong> ${fecha}<br>
+        <strong>Productos:</strong> ${productosTexto}
+      </div>
+    </div>
+    ${kitHTML}
+    ${visualHTML}
+    <div style="margin-top:30px;padding-top:12px;border-top:1px solid #e5e7eb;text-align:center;color:#6b7280;font-size:10px">
+      Kit generado con IA por Training Minds × GanoExcel · ${new Date().toLocaleString('es-ES')}<br>
+      Precios oficiales GanoExcel Colombia — Lista vigente
+    </div>`;
+
+  document.body.appendChild(pdfContainer);
+  showToast('Generando PDF... espera unos segundos', 'info');
+
+  // Use html2canvas + jsPDF
+  setTimeout(() => {
+    const { jsPDF } = window.jspdf;
+    
+    html2canvas(pdfContainer, {
+      scale: 2,
+      useCORS: true,
+      logging: false,
+      width: 794,
+      windowWidth: 794
+    }).then(canvas => {
+      const imgData = canvas.toDataURL('image/jpeg', 0.92);
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = pdf.internal.pageSize.getHeight();
+      const imgWidth = pdfWidth;
+      const imgHeight = (canvas.height * pdfWidth) / canvas.width;
+      
+      let heightLeft = imgHeight;
+      let position = 0;
+
+      // First page
+      pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+      heightLeft -= pdfHeight;
+
+      // Additional pages
+      while (heightLeft > 0) {
+        position = -(imgHeight - heightLeft);
+        pdf.addPage();
+        pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+        heightLeft -= pdfHeight;
+      }
+
+      pdf.save(`Kit_Marca_${marca.replace(/\s+/g, '_')}_TrainingMinds.pdf`);
+      document.body.removeChild(pdfContainer);
+      showToast('¡PDF descargado exitosamente!', 'success');
+    }).catch(err => {
+      document.body.removeChild(pdfContainer);
+      console.error('Error PDF:', err);
+      showToast('Error generando PDF. Intentando descarga alternativa...', 'error');
+      // Fallback: download as HTML
+      downloadKitHTML();
+    });
+  }, 500);
+}
+
+// Fallback download as HTML if PDF fails
+function downloadKitHTML() {
+  const marca = selectedName?.nombre || 'MiMarca';
+  const nombre = document.getElementById('nombrePersona').value;
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8">
+<title>Kit de Marca – ${marca} · Training Minds</title>
+<style>body{font-family:Georgia,serif;max-width:820px;margin:40px auto;padding:20px;color:#1a1a1a;line-height:1.8;background:#fff}
+h1{color:#16a34a;border-bottom:3px solid #16a34a;padding-bottom:10px}
+h2{color:#15803d;margin-top:40px;border-left:4px solid #22c55e;padding-left:12px}
+strong{color:#1a1a1a;font-weight:700}
+.footer{margin-top:60px;padding-top:20px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:.85rem;text-align:center}
+.badge{background:#f0fdf4;border:1px solid #bbf7d0;padding:12px 18px;border-radius:10px;margin-bottom:16px;font-size:.9rem}
+</style></head><body>
+<h1>🌿 Kit de Marca Completo</h1>
+<div class="badge"><strong>Marca:</strong> ${marca} · <strong>Eslogan:</strong> ${selectedName?.eslogan||''} · <strong>Username:</strong> ${selectedName?.username||''}<br>
+<strong>Socio:</strong> ${nombre} · <strong>Generado:</strong> ${new Date().toLocaleDateString('es-ES')}<br>
+<strong>Productos:</strong> ${getSelectedProductsText()}</div>
+${generatedKit.replace(/## SECCIÓN \d+: (.*)/g,'<h2>$1</h2>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>')}
+<div class="footer">Kit generado con IA por Training Minds × GanoExcel · ${new Date().toLocaleString('es-ES')}</div>
+</body></html>`;
+  const blob = new Blob([html],{type:'text/html;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Kit_Marca_${marca.replace(/\s+/g,'_')}_TrainingMinds.html`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('Descargado como HTML (el PDF no se pudo generar)','info');
+}
+
+// ─── INIT ────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  buildGrid('sensacionGrid', D.sensacion, 'sensacion', false);
+  buildGrid('clienteTipoGrid', D.clienteTipo, 'clienteTipo', true);
+  buildGrid('valorPersonalGrid', D.valorPersonal, 'valorPersonal', false);
+  buildGrid('estiloNombreGrid', D.estiloNombre, 'estiloNombre', false);
+  buildGrid('personalidadGrid', D.personalidad, 'personalidad', false);
+  buildGrid('edadGrid', D.edad, 'edad', false);
+  buildGrid('problemaSaludGrid', D.problemaSalud, 'problemaSalud', true);
+  buildGrid('importanciaGrid', D.importancia, 'importancia', true);
+  buildGrid('logroGrid', D.logro, 'logro', true);
+  buildGrid('canalVentaGrid', D.canalVenta, 'canalVenta', true);
+  buildGrid('estiloGrid', D.estilo, 'estilo', false);
+  buildGrid('coloresGrid', D.colores, 'colores', true, 2);
+  // Build products with real GanoExcel data
+  buildProductGrid('todos');
+});
+</script>
+</body>
+</html>
